@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Paste these keys into your Xcode project's Info settings.
+  See docs/XCODE_SETUP.md for step-by-step instructions.
+
+  Xcode 15+ does not generate a literal Info.plist by default — instead, set
+  these under Targets → MetroSense → Info. The XML below is for reference /
+  copy-paste convenience.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- ============================================================ -->
+    <!-- Privacy usage descriptions (plan.md §5.3)                    -->
+    <!-- These strings are shown verbatim in the system permission     -->
+    <!-- prompts. Each one leads with a benefit, then the rationale.   -->
+    <!-- ============================================================ -->
+
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>定位用于识别你附近的地铁站,只在你接近车站时才采集。</string>
+
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>需要"始终允许",这样在你下楼接近地铁站时 App 才能自动启动。所有定位数据只在本机处理,不会上传。</string>
+
+    <key>NSMotionUsageDescription</key>
+    <string>地铁里没 GPS,App 用加速度计识别列车移动来数到第几站。运动数据只在本机处理,不会上传。</string>
+
+    <!-- ============================================================ -->
+    <!-- Background modes (plan.md §5.2)                              -->
+    <!-- IMPORTANT: only "location" — do NOT add "audio" or "fetch",   -->
+    <!-- they have no use case here and will trigger App Review        -->
+    <!-- rejections.                                                   -->
+    <!-- ============================================================ -->
+
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+    </array>
+
+    <!-- ============================================================ -->
+    <!-- Misc                                                         -->
+    <!-- ============================================================ -->
+
+    <!-- Forces dark/light per system; we don't ship a forced theme. -->
+    <key>UILaunchScreen</key>
+    <dict/>
+</dict>
+</plist>
