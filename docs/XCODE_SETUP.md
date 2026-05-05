@@ -1,6 +1,14 @@
-# Xcode 工程创建步骤
+# Xcode 工程说明
 
-这份文档把 [`plan.md` §Phase 0](../plan.md#phase-0工程基建week-1) 里的"Xcode 项目初始化"展开成可点击的操作流程。
+仓库现在已经包含 [`MetroSense.xcodeproj`](../MetroSense.xcodeproj),正常开发时直接打开它即可:
+
+```sh
+open MetroSense.xcodeproj
+```
+
+不要直接用 Xcode 打开仓库根目录。根目录只是普通文件夹,没有 scheme/target,会导致 Build/Run 按钮不可用。
+
+下面的内容保留为需要重建工程时的参考。
 
 执行环境:**Xcode 15+**(SwiftData 和 `@Observable` 宏都要这个版本起步)。
 

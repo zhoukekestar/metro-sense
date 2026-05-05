@@ -1,0 +1,671 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000200 /* MetroSenseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000100 /* MetroSenseApp.swift */; };
+		000000000000000000000201 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000101 /* RootView.swift */; };
+		000000000000000000000202 /* SensorDataExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000102 /* SensorDataExporter.swift */; };
+		000000000000000000000203 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000103 /* HomeView.swift */; };
+		000000000000000000000204 /* PatternExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000104 /* PatternExtractor.swift */; };
+		000000000000000000000205 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000105 /* AppLogger.swift */; };
+		000000000000000000000206 /* AltitudeSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000106 /* AltitudeSample.swift */; };
+		000000000000000000000207 /* CommuteDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000107 /* CommuteDirection.swift */; };
+		000000000000000000000208 /* CommutePattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000108 /* CommutePattern.swift */; };
+		000000000000000000000209 /* LocationSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000109 /* LocationSample.swift */; };
+		00000000000000000000020A /* MotionSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010A /* MotionSample.swift */; };
+		00000000000000000000020B /* StationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010B /* StationModel.swift */; };
+		00000000000000000000020C /* TripRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010C /* TripRecord.swift */; };
+		00000000000000000000020D /* VisitRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010D /* VisitRecord.swift */; };
+		00000000000000000000020E /* LearningStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010E /* LearningStatusView.swift */; };
+		00000000000000000000020F /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010F /* OnboardingFlow.swift */; };
+		000000000000000000000210 /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000110 /* PermissionsView.swift */; };
+		000000000000000000000211 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000111 /* WelcomeView.swift */; };
+		000000000000000000000212 /* PermissionsCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000112 /* PermissionsCoordinator.swift */; };
+		000000000000000000000213 /* LocationDataCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000113 /* LocationDataCollector.swift */; };
+		000000000000000000000214 /* MotionDataCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000114 /* MotionDataCollector.swift */; };
+		000000000000000000000215 /* SensorCaptureCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000115 /* SensorCaptureCoordinator.swift */; };
+		000000000000000000000216 /* SensorSampleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000116 /* SensorSampleStore.swift */; };
+		000000000000000000000217 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000117 /* AppState.swift */; };
+		000000000000000000000218 /* AppModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000118 /* AppModelContainer.swift */; };
+		000000000000000000000219 /* AppStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000119 /* AppStateTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000018 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000004;
+			remoteInfo = MetroSense;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000015 /* MetroSense.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MetroSense.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000016 /* MetroSenseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MetroSenseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000100 /* MetroSenseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroSenseApp.swift; sourceTree = "<group>"; };
+		000000000000000000000101 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		000000000000000000000102 /* SensorDataExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorDataExporter.swift; sourceTree = "<group>"; };
+		000000000000000000000103 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		000000000000000000000104 /* PatternExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternExtractor.swift; sourceTree = "<group>"; };
+		000000000000000000000105 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
+		000000000000000000000106 /* AltitudeSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeSample.swift; sourceTree = "<group>"; };
+		000000000000000000000107 /* CommuteDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommuteDirection.swift; sourceTree = "<group>"; };
+		000000000000000000000108 /* CommutePattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommutePattern.swift; sourceTree = "<group>"; };
+		000000000000000000000109 /* LocationSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSample.swift; sourceTree = "<group>"; };
+		00000000000000000000010A /* MotionSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionSample.swift; sourceTree = "<group>"; };
+		00000000000000000000010B /* StationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationModel.swift; sourceTree = "<group>"; };
+		00000000000000000000010C /* TripRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripRecord.swift; sourceTree = "<group>"; };
+		00000000000000000000010D /* VisitRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitRecord.swift; sourceTree = "<group>"; };
+		00000000000000000000010E /* LearningStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningStatusView.swift; sourceTree = "<group>"; };
+		00000000000000000000010F /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
+		000000000000000000000110 /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsView.swift; sourceTree = "<group>"; };
+		000000000000000000000111 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		000000000000000000000112 /* PermissionsCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsCoordinator.swift; sourceTree = "<group>"; };
+		000000000000000000000113 /* LocationDataCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDataCollector.swift; sourceTree = "<group>"; };
+		000000000000000000000114 /* MotionDataCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionDataCollector.swift; sourceTree = "<group>"; };
+		000000000000000000000115 /* SensorCaptureCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorCaptureCoordinator.swift; sourceTree = "<group>"; };
+		000000000000000000000116 /* SensorSampleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorSampleStore.swift; sourceTree = "<group>"; };
+		000000000000000000000117 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		000000000000000000000118 /* AppModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelContainer.swift; sourceTree = "<group>"; };
+		000000000000000000000119 /* AppStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStateTests.swift; sourceTree = "<group>"; };
+		00000000000000000000011A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		00000000000000000000011B /* Info-additions.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-additions.plist"; sourceTree = "<group>"; };
+		00000000000000000000011C /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		00000000000000000000011D /* plan.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = plan.md; sourceTree = "<group>"; };
+		00000000000000000000011E /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		00000000000000000000011F /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		000000000000000000000120 /* XCODE_SETUP.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = XCODE_SETUP.md; sourceTree = "<group>"; };
+		000000000000000000000121 /* PHASE1_FIELD_TEST.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PHASE1_FIELD_TEST.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000020 /* Sources */,
+				000000000000000000000040 /* Resources */,
+				000000000000000000000050 /* Tests */,
+				000000000000000000000060 /* docs */,
+				00000000000000000000011F /* .gitignore */,
+				00000000000000000000011E /* LICENSE */,
+				00000000000000000000011D /* plan.md */,
+				00000000000000000000011C /* README.md */,
+				000000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000015 /* MetroSense.app */,
+				000000000000000000000016 /* MetroSenseTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000020 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000021 /* App */,
+				000000000000000000000022 /* Export */,
+				000000000000000000000023 /* Home */,
+				000000000000000000000024 /* Inference */,
+				000000000000000000000025 /* Logging */,
+				000000000000000000000026 /* Models */,
+				000000000000000000000027 /* Onboarding */,
+				000000000000000000000028 /* Permissions */,
+				000000000000000000000029 /* Sensors */,
+				00000000000000000000002A /* State */,
+				00000000000000000000002B /* Storage */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		000000000000000000000021 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000100 /* MetroSenseApp.swift */,
+				000000000000000000000101 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		000000000000000000000022 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000102 /* SensorDataExporter.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		000000000000000000000023 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000103 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		000000000000000000000024 /* Inference */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000104 /* PatternExtractor.swift */,
+			);
+			path = Inference;
+			sourceTree = "<group>";
+		};
+		000000000000000000000025 /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000105 /* AppLogger.swift */,
+			);
+			path = Logging;
+			sourceTree = "<group>";
+		};
+		000000000000000000000026 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000106 /* AltitudeSample.swift */,
+				000000000000000000000107 /* CommuteDirection.swift */,
+				000000000000000000000108 /* CommutePattern.swift */,
+				000000000000000000000109 /* LocationSample.swift */,
+				00000000000000000000010A /* MotionSample.swift */,
+				00000000000000000000010B /* StationModel.swift */,
+				00000000000000000000010C /* TripRecord.swift */,
+				00000000000000000000010D /* VisitRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		000000000000000000000027 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000010E /* LearningStatusView.swift */,
+				00000000000000000000010F /* OnboardingFlow.swift */,
+				000000000000000000000110 /* PermissionsView.swift */,
+				000000000000000000000111 /* WelcomeView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		000000000000000000000028 /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000112 /* PermissionsCoordinator.swift */,
+			);
+			path = Permissions;
+			sourceTree = "<group>";
+		};
+		000000000000000000000029 /* Sensors */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000113 /* LocationDataCollector.swift */,
+				000000000000000000000114 /* MotionDataCollector.swift */,
+				000000000000000000000115 /* SensorCaptureCoordinator.swift */,
+				000000000000000000000116 /* SensorSampleStore.swift */,
+			);
+			path = Sensors;
+			sourceTree = "<group>";
+		};
+		00000000000000000000002A /* State */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000117 /* AppState.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		00000000000000000000002B /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000118 /* AppModelContainer.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		000000000000000000000040 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000011A /* Info.plist */,
+				00000000000000000000011B /* Info-additions.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		000000000000000000000050 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000119 /* AppStateTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000060 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000121 /* PHASE1_FIELD_TEST.md */,
+				000000000000000000000120 /* XCODE_SETUP.md */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000004 /* MetroSense */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000007 /* Build configuration list for PBXNativeTarget "MetroSense" */;
+			buildPhases = (
+				00000000000000000000000F /* Sources */,
+				000000000000000000000010 /* Frameworks */,
+				000000000000000000000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MetroSense;
+			productName = MetroSense;
+			productReference = 000000000000000000000015 /* MetroSense.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000005 /* MetroSenseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000008 /* Build configuration list for PBXNativeTarget "MetroSenseTests" */;
+			buildPhases = (
+				000000000000000000000012 /* Sources */,
+				000000000000000000000013 /* Frameworks */,
+				000000000000000000000014 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000017 /* PBXTargetDependency */,
+			);
+			name = MetroSenseTests;
+			productName = MetroSenseTests;
+			productReference = 000000000000000000000016 /* MetroSenseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					000000000000000000000004 = {
+						CreatedOnToolsVersion = 26.4.1;
+					};
+					000000000000000000000005 = {
+						CreatedOnToolsVersion = 26.4.1;
+						TestTargetID = 000000000000000000000004;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000006 /* Build configuration list for PBXProject "MetroSense" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000002;
+			productRefGroup = 000000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000004 /* MetroSense */,
+				000000000000000000000005 /* MetroSenseTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000014 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000000F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000200 /* MetroSenseApp.swift in Sources */,
+				000000000000000000000201 /* RootView.swift in Sources */,
+				000000000000000000000202 /* SensorDataExporter.swift in Sources */,
+				000000000000000000000203 /* HomeView.swift in Sources */,
+				000000000000000000000204 /* PatternExtractor.swift in Sources */,
+				000000000000000000000205 /* AppLogger.swift in Sources */,
+				000000000000000000000206 /* AltitudeSample.swift in Sources */,
+				000000000000000000000207 /* CommuteDirection.swift in Sources */,
+				000000000000000000000208 /* CommutePattern.swift in Sources */,
+				000000000000000000000209 /* LocationSample.swift in Sources */,
+				00000000000000000000020A /* MotionSample.swift in Sources */,
+				00000000000000000000020B /* StationModel.swift in Sources */,
+				00000000000000000000020C /* TripRecord.swift in Sources */,
+				00000000000000000000020D /* VisitRecord.swift in Sources */,
+				00000000000000000000020E /* LearningStatusView.swift in Sources */,
+				00000000000000000000020F /* OnboardingFlow.swift in Sources */,
+				000000000000000000000210 /* PermissionsView.swift in Sources */,
+				000000000000000000000211 /* WelcomeView.swift in Sources */,
+				000000000000000000000212 /* PermissionsCoordinator.swift in Sources */,
+				000000000000000000000213 /* LocationDataCollector.swift in Sources */,
+				000000000000000000000214 /* MotionDataCollector.swift in Sources */,
+				000000000000000000000215 /* SensorCaptureCoordinator.swift in Sources */,
+				000000000000000000000216 /* SensorSampleStore.swift in Sources */,
+				000000000000000000000217 /* AppState.swift in Sources */,
+				000000000000000000000218 /* AppModelContainer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000219 /* AppStateTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000017 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000004 /* MetroSense */;
+			targetProxy = 000000000000000000000018 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		00000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		00000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zkk.MetroSense;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		00000000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zkk.MetroSense;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		00000000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zkk.MetroSenseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MetroSense.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MetroSense";
+			};
+			name = Debug;
+		};
+		00000000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zkk.MetroSenseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MetroSense.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MetroSense";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000006 /* Build configuration list for PBXProject "MetroSense" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000009 /* Debug */,
+				00000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000007 /* Build configuration list for PBXNativeTarget "MetroSense" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000B /* Debug */,
+				00000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000008 /* Build configuration list for PBXNativeTarget "MetroSenseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000D /* Debug */,
+				00000000000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

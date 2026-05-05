@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-**Phase 1(数据采集代码)已接入**:CoreLocation Visit / SLC / 高精度定位、CoreMotion 50Hz 运动采样、CMAltimeter 气压采样、SwiftData 原始数据落库、学习页 CSV 导出。
+**Phase 1(数据采集代码)已接入**:Xcode 工程、CoreLocation Visit / SLC / 高精度定位、CoreMotion 50Hz 运动采样、CMAltimeter 气压采样、SwiftData 原始数据落库、学习页 CSV 导出。
 
 下一步是 Phase 1 真机验证:后台唤醒、连续 2–3 天采集完整性、导出 CSV 离线检查。现场流程见 [`docs/PHASE1_FIELD_TEST.md`](./docs/PHASE1_FIELD_TEST.md)。
 
@@ -22,7 +22,8 @@ metro-sense/
 ├── README.md                       # 本文件
 ├── docs/
 │   └── XCODE_SETUP.md              # Xcode 工程创建详细步骤
-├── Sources/                        # 全部 Swift 源码 — 拖进 Xcode 工程
+├── MetroSense.xcodeproj            # 直接用 Xcode 打开的工程入口
+├── Sources/                        # 全部 Swift 源码
 │   ├── App/                        # @main 入口 + 根视图
 │   ├── State/                      # 三态状态机
 │   ├── Onboarding/                 # 欢迎 / 权限 / 学习中三屏
@@ -44,30 +45,27 @@ metro-sense/
 
 ## 快速开始
 
-详细步骤见 [`docs/XCODE_SETUP.md`](./docs/XCODE_SETUP.md)。简版:
+1. **打开工程**
 
-1. **Xcode → File → New → Project → iOS App**
-   - Product Name: `MetroSense`
-   - Interface: `SwiftUI`
-   - Language: `Swift`
-   - Storage: `SwiftData`
-   - Minimum Deployment: **iOS 17.0**(SwiftData + `@Observable` 都要 iOS 17+)
-   - 保存到 `metro-sense/` 之外的位置(避免 Xcode 自动文件污染当前仓库)
+   双击 `MetroSense.xcodeproj`,或在终端运行:
 
-2. **导入源码**:在 Xcode 工程导航器右键 → "Add Files to MetroSense..." → 选中 `metro-sense/Sources` 整个文件夹 → 勾选 "Create groups"。
+   ```sh
+   open MetroSense.xcodeproj
+   ```
 
-3. **删除 Xcode 自动生成的样板**:
-   - `MetroSenseApp.swift`(我们自己的版本在 `Sources/App/`)
-   - `ContentView.swift`(用 `RootView.swift` 替代)
-   - `Item.swift`(SwiftData 默认示例,用我们的 4 个 `@Model` 替代)
+   不要直接用 Xcode 打开仓库根目录,否则 Xcode 只会把它当普通文件夹,Build/Run 会不可用。
 
-4. **配置 Info / 后台模式**:把 `Resources/Info-additions.plist` 里的 key 拷到工程的 Info 设置里,在 Signing & Capabilities 里勾上 Background Modes → Location updates。**只勾 Location**——不要勾 Audio 或 Background fetch,会被审核拒。
+2. **选择运行目标**
 
-5. **跑模拟器**:Cmd+R。应该看到欢迎屏 → 授权页 → 学习中页。状态会落到 UserDefaults,重启 App 不会回到欢迎屏。模拟器没有真实运动/气压数据,Phase 1 采集需要真机。
+   Xcode 顶部选择 `MetroSense` scheme 和一个 iPhone 模拟器,然后 Cmd+R。应该看到欢迎屏 → 授权页 → 学习中页。状态会落到 UserDefaults,重启 App 不会回到欢迎屏。模拟器没有真实运动/气压数据,Phase 1 采集需要真机。
 
-6. **跑测试**:Cmd+U,9 个 `AppStateTests` 应该全绿。
+3. **跑测试**
 
-7. **导出原始数据**:学习页点"导出原始数据"会生成 `all_sensor_events.csv`,同时在 App Sandbox 的 `Application Support/Exports/` 下保留按类型拆分的 CSV。
+   Cmd+U,`AppStateTests` 应该全绿。
+
+4. **导出原始数据**
+
+   学习页点"导出原始数据"会生成 `all_sensor_events.csv`,同时在 App Sandbox 的 `Application Support/Exports/` 下保留按类型拆分的 CSV。
 
 ---
 
