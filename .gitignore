@@ -4,6 +4,7 @@
 # Xcode — user-specific & build output
 build/
 DerivedData/
+.derivedData/
 *.pbxuser
 !default.pbxuser
 *.mode1v3

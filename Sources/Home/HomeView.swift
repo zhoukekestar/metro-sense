@@ -5,6 +5,7 @@ import SwiftUI
 /// in Phase 5–6.
 struct HomeView: View {
     @Environment(AppState.self) private var appState
+    @State private var showingSensorDashboard = false
 
     var body: some View {
         VStack(spacing: 24) {
@@ -24,12 +25,23 @@ struct HomeView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
 
+            Button {
+                showingSensorDashboard = true
+            } label: {
+                Label("查看采集数据", systemImage: "chart.xyaxis.line")
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.regular)
+
             Spacer()
 
             Text("到站时会自动通知你")
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
                 .padding(.bottom, 32)
+        }
+        .sheet(isPresented: $showingSensorDashboard) {
+            SensorDashboardView()
         }
     }
 

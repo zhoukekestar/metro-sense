@@ -10,7 +10,8 @@ enum AppModelContainer {
             TripRecord.self,
             LocationSample.self,
             VisitRecord.self,
-            AltitudeSample.self
+            AltitudeSample.self,
+            ActivitySample.self
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)
         do {

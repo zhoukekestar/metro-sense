@@ -102,4 +102,64 @@ final class AppStateTests: XCTestCase {
         for _ in 0..<10 { state.recordCommuteSample() }
         XCTAssertLessThanOrEqual(state.learningProgress, 1.0)
     }
+
+    func test_modelComputedPropertiesRoundTripAndFallback() {
+        let station = StationModel(
+            id: "sh-1-xujiahui",
+            name: "徐家汇",
+            line: "1",
+            latitude: 31.194,
+            longitude: 121.437,
+            city: "Shanghai"
+        )
+        XCTAssertEqual(station.id, "sh-1-xujiahui")
+        XCTAssertEqual(station.city, "Shanghai")
+
+        let trip = TripRecord(direction: .morning, startTime: Date(timeIntervalSince1970: 1_700_000_000))
+        XCTAssertEqual(trip.direction, .morning)
+        trip.direction = .evening
+        trip.feedback = .missed
+        XCTAssertEqual(trip.directionRaw, "evening")
+        XCTAssertEqual(trip.feedbackRaw, "missed")
+        trip.directionRaw = "unexpected"
+        trip.feedbackRaw = "unexpected"
+        XCTAssertEqual(trip.direction, .morning)
+        XCTAssertNil(trip.feedback)
+
+        let pattern = CommutePattern(
+            direction: .morning,
+            startStationID: "home",
+            endStationID: "work",
+            typicalDepartureMinutes: 480,
+            typicalStationCount: 8,
+            confidence: 0.7
+        )
+        pattern.direction = .evening
+        XCTAssertEqual(pattern.directionRaw, "evening")
+        pattern.directionRaw = "unexpected"
+        XCTAssertEqual(pattern.direction, .morning)
+
+        let location = LocationSample(
+            timestamp: Date(timeIntervalSince1970: 1_700_000_100),
+            latitude: 31,
+            longitude: 121,
+            horizontalAccuracy: 12,
+            verticalAccuracy: 20,
+            altitude: 5,
+            speed: 1,
+            course: 90,
+            source: .standard
+        )
+        location.source = .significantChange
+        XCTAssertEqual(location.sourceRaw, "significantChange")
+        location.sourceRaw = "unexpected"
+        XCTAssertEqual(location.source, .standard)
+    }
+
+    func test_appLoggerExposesCurrentAndRotatedLogURLs() {
+        AppLogger.shared.log("unit-test-log-url", category: .sensor)
+        Thread.sleep(forTimeInterval: 0.05)
+        XCTAssertEqual(AppLogger.shared.currentLogURL.pathExtension, "log")
+        XCTAssertTrue(AppLogger.shared.allLogURLs.allSatisfy { $0.pathExtension == "log" })
+    }
 }

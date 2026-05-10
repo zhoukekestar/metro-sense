@@ -33,6 +33,20 @@
 		000000000000000000000217 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000117 /* AppState.swift */; };
 		000000000000000000000218 /* AppModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000118 /* AppModelContainer.swift */; };
 		000000000000000000000219 /* AppStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000119 /* AppStateTests.swift */; };
+		00000000000000000000021A /* SensorDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000122 /* SensorDashboardView.swift */; };
+		00000000000000000000021B /* ActivitySample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000123 /* ActivitySample.swift */; };
+		00000000000000000000021C /* DailySensorJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000124 /* DailySensorJournal.swift */; };
+		00000000000000000000021D /* HistoricalActivityImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000125 /* HistoricalActivityImporter.swift */; };
+		00000000000000000000021E /* LearningProgressEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000126 /* LearningProgressEvaluator.swift */; };
+		00000000000000000000021F /* MotionActivityAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000127 /* MotionActivityAnalyzer.swift */; };
+		000000000000000000000220 /* MockSensorDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000128 /* MockSensorDataSeeder.swift */; };
+		000000000000000000000221 /* SensorDataDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000129 /* SensorDataDiagnostics.swift */; };
+		000000000000000000000222 /* DailySensorJournalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012A /* DailySensorJournalTests.swift */; };
+		000000000000000000000223 /* SensorSampleStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012B /* SensorSampleStoreTests.swift */; };
+		000000000000000000000224 /* MockDataAndLearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012C /* MockDataAndLearningTests.swift */; };
+		000000000000000000000225 /* MotionActivityAnalyzerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012D /* MotionActivityAnalyzerTests.swift */; };
+		000000000000000000000226 /* SensorDataExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012E /* SensorDataExporterTests.swift */; };
+		000000000000000000000227 /* ViewRenderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012F /* ViewRenderingTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +96,20 @@
 		00000000000000000000011F /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		000000000000000000000120 /* XCODE_SETUP.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = XCODE_SETUP.md; sourceTree = "<group>"; };
 		000000000000000000000121 /* PHASE1_FIELD_TEST.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PHASE1_FIELD_TEST.md; sourceTree = "<group>"; };
+		000000000000000000000122 /* SensorDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorDashboardView.swift; sourceTree = "<group>"; };
+		000000000000000000000123 /* ActivitySample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySample.swift; sourceTree = "<group>"; };
+		000000000000000000000124 /* DailySensorJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySensorJournal.swift; sourceTree = "<group>"; };
+		000000000000000000000125 /* HistoricalActivityImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoricalActivityImporter.swift; sourceTree = "<group>"; };
+		000000000000000000000126 /* LearningProgressEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningProgressEvaluator.swift; sourceTree = "<group>"; };
+		000000000000000000000127 /* MotionActivityAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionActivityAnalyzer.swift; sourceTree = "<group>"; };
+		000000000000000000000128 /* MockSensorDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSensorDataSeeder.swift; sourceTree = "<group>"; };
+		000000000000000000000129 /* SensorDataDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorDataDiagnostics.swift; sourceTree = "<group>"; };
+		00000000000000000000012A /* DailySensorJournalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySensorJournalTests.swift; sourceTree = "<group>"; };
+		00000000000000000000012B /* SensorSampleStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorSampleStoreTests.swift; sourceTree = "<group>"; };
+		00000000000000000000012C /* MockDataAndLearningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDataAndLearningTests.swift; sourceTree = "<group>"; };
+		00000000000000000000012D /* MotionActivityAnalyzerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionActivityAnalyzerTests.swift; sourceTree = "<group>"; };
+		00000000000000000000012E /* SensorDataExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorDataExporterTests.swift; sourceTree = "<group>"; };
+		00000000000000000000012F /* ViewRenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewRenderingTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -130,6 +158,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000021 /* App */,
+				00000000000000000000002C /* Diagnostics */,
 				000000000000000000000022 /* Export */,
 				000000000000000000000023 /* Home */,
 				000000000000000000000024 /* Inference */,
@@ -173,6 +202,8 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000104 /* PatternExtractor.swift */,
+				000000000000000000000126 /* LearningProgressEvaluator.swift */,
+				000000000000000000000127 /* MotionActivityAnalyzer.swift */,
 			);
 			path = Inference;
 			sourceTree = "<group>";
@@ -188,6 +219,7 @@
 		000000000000000000000026 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				000000000000000000000123 /* ActivitySample.swift */,
 				000000000000000000000106 /* AltitudeSample.swift */,
 				000000000000000000000107 /* CommuteDirection.swift */,
 				000000000000000000000108 /* CommutePattern.swift */,
@@ -222,6 +254,8 @@
 		000000000000000000000029 /* Sensors */ = {
 			isa = PBXGroup;
 			children = (
+				000000000000000000000124 /* DailySensorJournal.swift */,
+				000000000000000000000125 /* HistoricalActivityImporter.swift */,
 				000000000000000000000113 /* LocationDataCollector.swift */,
 				000000000000000000000114 /* MotionDataCollector.swift */,
 				000000000000000000000115 /* SensorCaptureCoordinator.swift */,
@@ -246,6 +280,16 @@
 			path = Storage;
 			sourceTree = "<group>";
 		};
+		00000000000000000000002C /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000128 /* MockSensorDataSeeder.swift */,
+				000000000000000000000129 /* SensorDataDiagnostics.swift */,
+				000000000000000000000122 /* SensorDashboardView.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
 		000000000000000000000040 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -259,6 +303,12 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000119 /* AppStateTests.swift */,
+				00000000000000000000012A /* DailySensorJournalTests.swift */,
+				00000000000000000000012C /* MockDataAndLearningTests.swift */,
+				00000000000000000000012D /* MotionActivityAnalyzerTests.swift */,
+				00000000000000000000012E /* SensorDataExporterTests.swift */,
+				00000000000000000000012B /* SensorSampleStoreTests.swift */,
+				00000000000000000000012F /* ViewRenderingTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -373,9 +423,15 @@
 				000000000000000000000200 /* MetroSenseApp.swift in Sources */,
 				000000000000000000000201 /* RootView.swift in Sources */,
 				000000000000000000000202 /* SensorDataExporter.swift in Sources */,
+				00000000000000000000021A /* SensorDashboardView.swift in Sources */,
+				000000000000000000000220 /* MockSensorDataSeeder.swift in Sources */,
+				000000000000000000000221 /* SensorDataDiagnostics.swift in Sources */,
 				000000000000000000000203 /* HomeView.swift in Sources */,
 				000000000000000000000204 /* PatternExtractor.swift in Sources */,
+				00000000000000000000021E /* LearningProgressEvaluator.swift in Sources */,
+				00000000000000000000021F /* MotionActivityAnalyzer.swift in Sources */,
 				000000000000000000000205 /* AppLogger.swift in Sources */,
+				00000000000000000000021B /* ActivitySample.swift in Sources */,
 				000000000000000000000206 /* AltitudeSample.swift in Sources */,
 				000000000000000000000207 /* CommuteDirection.swift in Sources */,
 				000000000000000000000208 /* CommutePattern.swift in Sources */,
@@ -389,6 +445,8 @@
 				000000000000000000000210 /* PermissionsView.swift in Sources */,
 				000000000000000000000211 /* WelcomeView.swift in Sources */,
 				000000000000000000000212 /* PermissionsCoordinator.swift in Sources */,
+				00000000000000000000021C /* DailySensorJournal.swift in Sources */,
+				00000000000000000000021D /* HistoricalActivityImporter.swift in Sources */,
 				000000000000000000000213 /* LocationDataCollector.swift in Sources */,
 				000000000000000000000214 /* MotionDataCollector.swift in Sources */,
 				000000000000000000000215 /* SensorCaptureCoordinator.swift in Sources */,
@@ -403,6 +461,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				000000000000000000000219 /* AppStateTests.swift in Sources */,
+				000000000000000000000222 /* DailySensorJournalTests.swift in Sources */,
+				000000000000000000000224 /* MockDataAndLearningTests.swift in Sources */,
+				000000000000000000000225 /* MotionActivityAnalyzerTests.swift in Sources */,
+				000000000000000000000226 /* SensorDataExporterTests.swift in Sources */,
+				000000000000000000000223 /* SensorSampleStoreTests.swift in Sources */,
+				000000000000000000000227 /* ViewRenderingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -539,7 +603,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = TZ4KS79XF4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Resources/Info.plist;
@@ -567,7 +631,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = TZ4KS79XF4;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

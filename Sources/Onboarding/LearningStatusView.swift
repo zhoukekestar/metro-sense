@@ -7,6 +7,7 @@ struct LearningStatusView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var exportURL: URL?
     @State private var exportError: String?
+    @State private var showingSensorDashboard = false
 
     var body: some View {
         VStack(spacing: 28) {
@@ -44,6 +45,15 @@ struct LearningStatusView: View {
                     .foregroundStyle(sensorCapture.captureState == .learning ? .green : .secondary)
 
                 exportControl
+
+                Button {
+                    showingSensorDashboard = true
+                } label: {
+                    Label("查看实时数据", systemImage: "chart.xyaxis.line")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.regular)
             }
             .padding(.horizontal)
 
@@ -53,6 +63,12 @@ struct LearningStatusView: View {
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
                 .padding(.bottom, 32)
+        }
+        .sheet(isPresented: $showingSensorDashboard) {
+            SensorDashboardView()
+        }
+        .task {
+            sensorCapture.refreshLearningProgress(appState: appState)
         }
     }
 
@@ -109,6 +125,7 @@ struct LearningStatusView: View {
 
     private func exportData() {
         do {
+            sensorCapture.flush()
             try modelContext.save()
             exportURL = try SensorDataExporter.exportAll(from: modelContext)
             exportError = nil

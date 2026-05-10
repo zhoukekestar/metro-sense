@@ -71,6 +71,18 @@ final class AppState {
         evaluateTransition()
     }
 
+    func updateValidCommuteSamples(_ count: Int) {
+        let clamped = max(count, 0)
+        guard clamped != validCommuteSamples else { return }
+        validCommuteSamples = clamped
+        storage.set(validCommuteSamples, forKey: Keys.samples)
+        evaluateTransition()
+    }
+
+    func setValidCommuteSamples(_ count: Int) {
+        updateValidCommuteSamples(count)
+    }
+
     func recordPrediction(correct: Bool) {
         if correct {
             consecutiveCorrectPredictions += 1

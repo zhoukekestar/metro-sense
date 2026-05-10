@@ -2,14 +2,18 @@ import Foundation
 import SwiftData
 
 enum SensorDataExporter {
-    static func exportAll(from context: ModelContext) throws -> URL {
+    static func exportAll(from context: ModelContext, journal: DailySensorJournal = DailySensorJournal()) throws -> URL {
+        journal.flush()
         let exportDir = try makeExportDirectory()
 
         try writeMotionSamples(from: context, to: exportDir.appendingPathComponent("motion_samples.csv"))
         try writeAltitudeSamples(from: context, to: exportDir.appendingPathComponent("altitude_samples.csv"))
         try writeLocationSamples(from: context, to: exportDir.appendingPathComponent("location_samples.csv"))
         try writeVisitRecords(from: context, to: exportDir.appendingPathComponent("visit_records.csv"))
+        try writeActivitySamples(from: context, to: exportDir.appendingPathComponent("activity_samples.csv"))
         try writeTripRecords(from: context, to: exportDir.appendingPathComponent("trip_records.csv"))
+        try journal.copyDailyLogs(to: exportDir)
+        try writeStorageSummary(journal.storageSummary(), to: exportDir.appendingPathComponent("storage_summary.json"))
         let combinedURL = exportDir.appendingPathComponent("all_sensor_events.csv")
         try writeCombinedSensorEvents(from: context, to: combinedURL)
 
@@ -94,6 +98,27 @@ enum SensorDataExporter {
         }
         try CSV.write(
             headers: ["id", "arrival_date", "departure_date", "latitude", "longitude", "horizontal_accuracy_m"],
+            rows: rows,
+            to: url
+        )
+    }
+
+    private static func writeActivitySamples(from context: ModelContext, to url: URL) throws {
+        let descriptor = FetchDescriptor<ActivitySample>(sortBy: [SortDescriptor(\.startDate)])
+        let rows = try context.fetch(descriptor).map { sample in
+            [
+                sample.startDate.iso8601String,
+                "\(sample.confidenceRaw)",
+                sample.stationary.description,
+                sample.walking.description,
+                sample.running.description,
+                sample.automotive.description,
+                sample.cycling.description,
+                sample.unknown.description
+            ]
+        }
+        try CSV.write(
+            headers: ["start_date", "confidence", "stationary", "walking", "running", "automotive", "cycling", "unknown"],
             rows: rows,
             to: url
         )
@@ -203,6 +228,29 @@ enum SensorDataExporter {
             )
         }
 
+        let activityDescriptor = FetchDescriptor<ActivitySample>(sortBy: [SortDescriptor(\.startDate)])
+        rows += try context.fetch(activityDescriptor).map { activity in
+            (
+                activity.startDate,
+                [
+                    "activity",
+                    activity.startDate.iso8601String,
+                    "", "", "", "", "", "", "",
+                    "", "", "", "", "", "", "", "",
+                    [
+                        "confidence=\(activity.confidenceRaw)",
+                        "stationary=\(activity.stationary)",
+                        "walking=\(activity.walking)",
+                        "running=\(activity.running)",
+                        "automotive=\(activity.automotive)",
+                        "cycling=\(activity.cycling)",
+                        "unknown=\(activity.unknown)"
+                    ].joined(separator: ";"),
+                    ""
+                ]
+            )
+        }
+
         try CSV.write(
             headers: [
                 "record_type",
@@ -230,14 +278,21 @@ enum SensorDataExporter {
         )
     }
 
+    private static func writeStorageSummary(_ summary: SensorJournalStorageSummary, to url: URL) throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        let data = try encoder.encode(summary)
+        try data.write(to: url, options: .atomic)
+    }
+
     private static func makeExportDirectory() throws -> URL {
         let base = try FileManager.default.url(
-            for: .applicationSupportDirectory,
+            for: .documentDirectory,
             in: .userDomainMask,
             appropriateFor: nil,
             create: true
         )
-        let root = base.appendingPathComponent("Exports", isDirectory: true)
+        let root = base.appendingPathComponent("MetroSenseExports", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let dir = root.appendingPathComponent("metrosense-export-\(Date().filenameTimestamp)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
